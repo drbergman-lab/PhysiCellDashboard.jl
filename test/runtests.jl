@@ -7,8 +7,9 @@ using JSON3
 
 const PCD = PhysiCellDashboard
 
-# Body of an `HTTP.Response` as a string.
-body_text(resp) = String(copy(resp.body))
+# Body of an `HTTP.Response` as a string. Older HTTP.jl keeps the body as bytes, which `String`
+# takes over (hence the copy); newer HTTP.jl keeps it as a `String` already.
+body_text(resp) = resp.body isa AbstractString ? String(resp.body) : String(copy(resp.body))
 
 # Call the router's handler directly, without starting a server.
 hit(handler, method, target) = handler(HTTP.Request(method, target))
