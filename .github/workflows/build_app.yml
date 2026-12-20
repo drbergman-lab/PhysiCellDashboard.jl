@@ -22,10 +22,11 @@ jobs:
           # Linux is intentionally not built here: PackageCompiler's
           # sysimage-link step gets killed by something outside Julia's
           # control (GitHub's own Linux-runner resource monitoring, near as
-          # we can tell — see TODO.md) on every standard-runner attempt, a
-          # fix that resolved the equivalent failure on Windows had no
-          # effect on Linux. Linux users build their own — see the
-          # "Building the app yourself" section in README.md.
+          # we can tell; the build needs more RAM than standard Linux
+          # runners have) on every standard-runner attempt, and a fix that
+          # resolved the equivalent failure on Windows had no effect on
+          # Linux. Linux users build their own — see the "Linux" note and
+          # the "Building the app yourself" section in README.md.
           - os: macos-latest
             asset_name: pc_dashboard-macos-arm64
           - os: macos-26-intel
